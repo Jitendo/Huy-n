@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Love You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rose-600: #f43f5e;
+      --pink-400: #ff78ad;
+      --bg-start: #ffeff6;
+      --bg-end: #ffe4ec;
+      --text: #5a2136;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 80% -10%, var(--bg-start), transparent 70%),
+                  radial-gradient(900px 600px at -10% 20%, #ffe0ec, transparent 60%),
+                  linear-gradient(180deg, var(--bg-start), var(--bg-end));
+      overflow: hidden;
+    }
+    .wrap { min-height: 100vh; padding: 24px; position: relative; }
+    .center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+    .title { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); font-weight: 800; color: var(--rose-600); letter-spacing: .3px; }
+
+    .heart-mask {
+      width: min(86vmin, 920px);
+      height: min(76vmin, 820px);
+      display: grid;
+      grid-template-columns: repeat(18, 1fr);
+      grid-auto-rows: minmax(24px, 1fr);
+      align-content: center;
+      justify-items: center;
+      gap: 6px 6px;
+      padding: 12px;
+      /* cắt theo hình trái tim */
+      clip-path: path('M236 32c50 0 82 38 94 62 12-24 44-62 94-62 66 0 116 56 116 124 0 129-166 222-210 254-4 3-10 3-14 0-44-32-210-125-210-254C106 88 156 32 222 32z');
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+    .name {
+      color: var(--rose-600);
+      font-weight: 800;
+      text-shadow: 0 1px 0 rgba(255,255,255,.8);
+      white-space: nowrap;
+      user-select: none;
+      opacity: .9;
+      transform: translateZ(0);
+    }
+    .back-hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .h { position: absolute; width: 12px; height: 12px; background: var(--pink-400); transform: rotate(45deg); opacity: .25; border-radius: 2px; animation: fly linear infinite; }
+    .h::before, .h::after { content: ""; position: absolute; width: 12px; height: 12px; background: inherit; border-radius: 50%; }
+    .h::before { left: -6px; top: 0; }
+    .h::after { top: -6px; left: 0; }
+    @keyframes fly { 0% { transform: translateY(0) rotate(45deg); opacity: 0; } 10% { opacity: .35; } 100% { transform: translateY(-110vh) rotate(45deg); opacity: 0; } }
+
+    .cta { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); color: var(--text); }
+    .cta a { color: var(--rose-600); font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="back-hearts" id="bg"></div>
+  <main class="wrap">
+    <div class="center">
+      <section class="heart-mask" id="heart"></section>
+    </div>
+    <p class="cta">Quay lại <a href="heart.html">Đăng nhập</a></p>
+  </main>
+
+  <script>
+    // tạo nền tim bay
+    const bg = document.getElementById('bg');
+    const make = () => {
+      const e = document.createElement('div'); e.className = 'h';
+      const s = 8 + Math.random()*12; e.style.width = s+'px'; e.style.height = s+'px';
+      e.style.left = Math.random()*100 + 'vw';
+      const d = 10 + Math.random()*12; e.style.animationDuration = d+'s';
+      const o = Math.random()*5; e.style.animationDelay = o+'s';
+      bg.appendChild(e); setTimeout(()=>e.remove(), (d+o)*1000);
+    };
+    for (let i=0;i<24;i++) make(); setInterval(make, 900);
+
+    // tạo chữ Huyền lấp đầy hình trái tim (grid + clip-path)
+    const heart = document.getElementById('heart');
+    const total = 18 * 16; // khoảng 288 phần tử
+    for (let i = 0; i < total; i++) {
+      const span = document.createElement('span');
+      span.className = 'name';
+      span.textContent = 'Huyền';
+      span.style.fontSize = (12 + Math.random()*10) + 'px';
+      heart.appendChild(span);
+    }
+  </script>
+</body>
+</html>
+
+

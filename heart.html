@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phương Huyền </title>
+  <meta name="description" content="Trang đăng nhập phong cách tình yêu với hiệu ứng trái tim nhẹ nhàng.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-50: #fff0f6;
+      --pink-100: #ffe0ec;
+      --pink-200: #ffc0d9;
+      --pink-300: #ff9cc3;
+      --pink-400: #ff78ad;
+      --pink-500: #ff4d94;
+      --pink-600: #e0337d;
+      --rose-500: #fb7185;
+      --rose-600: #f43f5e;
+      --bg-gradient-start: #ffeff6;
+      --bg-gradient-end: #ffe4ec;
+      --text: #5a2136;
+      --muted: #8a4a60;
+      --white: #ffffff;
+      --shadow: 0 10px 30px rgba(244, 63, 94, 0.25);
+      --radius-xl: 18px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+      --focus: 0 0 0 4px rgba(244, 63, 94, 0.15);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 80% -10%, var(--bg-gradient-start), transparent 70%),
+                  radial-gradient(900px 600px at -10% 20%, var(--pink-100), transparent 60%),
+                  linear-gradient(180deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      overflow: hidden;
+    }
+
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: var(--pink-400);
+      transform: rotate(45deg);
+      opacity: 0.28;
+      border-radius: 2px;
+      filter: blur(0.2px);
+      animation: floatUp linear infinite;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .heart::before { left: -7px; top: 0; }
+    .heart::after  { top: -7px; left: 0; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(45deg) scale(1); opacity: 0; }
+      10% { opacity: 0.35; }
+      100% { transform: translateY(-120vh) rotate(45deg) scale(1.2); opacity: 0; }
+    }
+    /* Nhịp tim cho logo */
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.08); }
+      30% { transform: scale(0.98); }
+      45% { transform: scale(1.1); }
+      60% { transform: scale(1); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: saturate(140%) blur(10px);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 109, 142, 0.25);
+      padding: 28px 26px 26px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .logo {
+      width: 44px; height: 44px;
+      display: grid; place-items: center;
+      position: relative;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, var(--pink-400), var(--rose-600));
+      box-shadow: 0 6px 18px rgba(244, 63, 94, 0.35);
+      animation: heartbeat 1.6s ease-in-out infinite;
+      outline: 2px solid rgba(255, 255, 255, 0.65);
+      outline-offset: -4px;
+    }
+    .logo::after {
+      content: "";
+      position: absolute; inset: -3px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.35), rgba(255,255,255,0) 60%);
+      pointer-events: none;
+    }
+    .logo svg { display: block; }
+    .brand h1 {
+      font-size: 1.25rem; line-height: 1.2; margin: 0;
+      font-weight: 700; letter-spacing: 0.3px; color: var(--rose-600);
+    }
+    .subtitle {
+      margin: 0 0 18px 54px;
+      color: var(--muted);
+      font-size: 0.95rem; font-weight: 400;
+    }
+
+    form { margin-top: 10px; }
+    .field { margin-bottom: 16px; }
+    label { display: block; margin: 0 0 8px; font-weight: 600; color: var(--muted); }
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      border: 1px solid rgba(244, 63, 94, 0.25);
+      border-radius: var(--radius-md);
+      background: var(--white);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+    .input-wrap:focus-within { box-shadow: var(--focus); border-color: var(--rose-600); }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 14px 44px 14px 14px;
+      border: 0; outline: 0; background: transparent;
+      font-size: 0.98rem; color: var(--text);
+    }
+    .toggle-pass {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      border: 0; background: transparent; cursor: pointer; padding: 6px; border-radius: 8px;
+      color: var(--rose-600);
+    }
+    .toggle-pass:focus { box-shadow: var(--focus); }
+
+    .options { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 10px; }
+    .checkbox { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.92rem; }
+    .checkbox input { width: 18px; height: 18px; accent-color: var(--rose-600); }
+    .link { color: var(--rose-600); text-decoration: none; font-weight: 600; }
+    .link:hover { text-decoration: underline; }
+
+    .btn {
+      width: 100%;
+      display: inline-flex; justify-content: center; align-items: center; gap: 10px;
+      background: linear-gradient(180deg, var(--rose-600), var(--pink-500));
+      color: var(--white); border: 0; cursor: pointer;
+      padding: 12px 16px; border-radius: var(--radius-sm);
+      font-weight: 700; letter-spacing: 0.3px; font-size: 1rem;
+      box-shadow: 0 10px 20px rgba(244, 63, 94, 0.35), inset 0 -2px 8px rgba(0,0,0,0.12);
+      transition: transform 0.06s ease, filter 0.2s ease;
+    }
+    .btn:hover { filter: brightness(1.03); }
+    .btn:active { transform: translateY(1px); }
+
+    .divider { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin: 16px 0; color: var(--muted); font-size: 0.9rem; }
+    .divider::before, .divider::after { content: ""; height: 1px; background: rgba(244, 63, 94, 0.25); }
+
+    .social { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .social button {
+      border-radius: var(--radius-sm); border: 1px solid rgba(244,63,94,0.25);
+      background: var(--white); height: 42px; cursor: pointer;
+      display: grid; place-items: center; transition: box-shadow 0.2s ease, transform 0.06s ease;
+    }
+    .social button:hover { box-shadow: var(--focus); }
+    .social button:active { transform: translateY(1px); }
+
+    .footer { margin-top: 18px; text-align: center; color: var(--muted); font-size: 0.92rem; }
+
+    @media (max-width: 480px) {
+      .card { padding: 22px 18px 18px; }
+      .brand h1 { font-size: 1.1rem; }
+      .subtitle { margin-left: 50px; font-size: 0.9rem; }
+    }
+    /* Success overlay */
+    .overlay {
+      position: fixed; inset: 0; z-index: 10; display: grid; place-items: center;
+      background: radial-gradient(1200px 800px at 50% -10%, rgba(255, 192, 217, 0.35), rgba(255, 228, 236, 0.85));
+      opacity: 0; pointer-events: none; transition: opacity 300ms ease;
+    }
+    .overlay.show { opacity: 1; pointer-events: auto; }
+    .success-card {
+      width: min(520px, 92vw);
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(244,63,94,0.25);
+      border-radius: 20px;
+      padding: 26px 22px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(244,63,94,0.35);
+      animation: popIn 420ms cubic-bezier(.2,1.1,.2,1);
+      position: relative;
+      overflow: hidden;
+    }
+    @keyframes popIn {
+      0% { transform: translateY(10px) scale(.95); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .success-heart {
+      width: 86px; height: 86px; margin: 0 auto 8px;
+      display: grid; place-items: center;
+      background: radial-gradient(circle at 35% 30%, var(--pink-400), var(--rose-600));
+      border-radius: 50%;
+      box-shadow: 0 10px 26px rgba(244,63,94,.35);
+      animation: heartbeat 1.4s ease-in-out infinite;
+    }
+    .success-title { margin: 6px 0 4px; color: var(--rose-600); font-weight: 800; font-size: 1.25rem; }
+    .success-note { margin: 0 8px 10px; color: var(--muted); }
+    .close-btn { margin-top: 8px; padding: 10px 14px; border: 0; border-radius: 12px; background: var(--rose-600); color: #fff; font-weight: 700; cursor: pointer; box-shadow: var(--shadow); }
+    .burst { position: absolute; left: 50%; top: 55px; width: 8px; height: 8px; background: var(--pink-400); transform: translate(-50%, -50%) rotate(45deg); border-radius: 2px; opacity: 0; }
+    .burst::before, .burst::after { content: ""; position: absolute; width: 8px; height: 8px; background: inherit; border-radius: 50%; }
+    .burst::before { left: -4px; top: 0; }
+    .burst::after { left: 0; top: -4px; }
+    @keyframes burstFly {
+      0% { transform: translate(-50%,-50%) rotate(45deg) scale(.8); opacity: 0; }
+      10% { opacity: .9; }
+      100% { transform: translate(var(--tx), var(--ty)) rotate(45deg) scale(1.1); opacity: 0; }
+    }
+    .countdown { font-size: 2.4rem; font-weight: 800; color: var(--rose-600); margin: 6px 0 0; }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" aria-hidden="true" id="hearts"></div>
+
+  <main class="container">
+    <section class="card" role="region" aria-labelledby="title">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path fill="#ffffff" d="M12.1 21.35c-.06.05-.14.05-.2 0C6.36 16.55 3 13.49 3 9.86 3 7.24 5.12 5 7.86 5c1.67 0 3.2.82 4.14 2.1C12.94 5.82 14.47 5 16.14 5 18.88 5 21 7.24 21 9.86c0 3.63-3.36 6.69-8.9 11.49z"/>
+          </svg>
+        </div>
+        <h1 id="title">Chào mừng đến với<br> Vinh's Love</h1>
+      </div>
+      <p class="subtitle">Hãy đăng nhập để kết nối yêu thương 💖</p>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="username">Tài khoản</label>
+          <div class="input-wrap">
+            <input id="username" name="username" type="text" placeholder="Tên đăng nhập" autocomplete="username" required aria-required="true" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="password">Mật khẩu</label>
+          <div class="input-wrap">
+            <input id="password" name="password" type="password" placeholder="Mật khẩu" autocomplete="current-password" required aria-required="true" />
+            <button type="button" class="toggle-pass" aria-label="Hiện/Ẩn mật khẩu" title="Hiện/Ẩn mật khẩu">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="options">
+          <label class="checkbox">
+            <input type="checkbox" id="remember" name="remember" />
+            Ghi nhớ tôi
+          </label>
+          <a class="link" href="#" onclick="alert('Tính năng đang phát triển ❤'); return false;">Quên mật khẩu?</a>
+        </div>
+
+        <button type="submit" class="btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 21s-6.716-4.288-9.428-7C-1.62 12.006.18 6.3 4.8 6.037 7.023 5.91 8.744 7.2 10 8.8 11.256 7.2 12.977 5.91 15.2 6.037c4.62.263 6.42 5.969 2.228 7.963C18.716 16.712 12 21 12 21z" fill="#fff"/>
+          </svg>
+          Đăng nhập
+        </button>
+
+        <div class="divider">hoặc</div>
+
+        <div class="social">
+          <button type="button" aria-label="Đăng nhập Google" title="Google">
+            <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303C33.676 32.91 29.204 36 24 36c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.651-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.817C14.464 16.295 18.86 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.152 0 9.86-1.977 13.409-5.192l-6.191-5.238C29.156 35.091 26.715 36 24 36c-5.185 0-9.635-3.053-11.289-7.438l-6.54 5.036C9.474 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.097 5.562l.003-.002 6.191 5.238C36.87 39.205 44 34 44 24c0-1.341-.138-2.651-.389-3.917z"/></svg>
+          </button>
+          <button type="button" aria-label="Đăng nhập Facebook" title="Facebook">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.099 4.388 23.094 10.125 24v-8.437H7.078V12.07h3.047V9.413c0-3.008 1.792-4.668 4.533-4.668 1.312 0 2.686.235 2.686.235v2.953h-1.513c-1.49 0-1.953.93-1.953 1.887v2.25h3.328l-.532 3.492h-2.796V24C19.612 23.094 24 18.099 24 12.073z"/></svg>
+          </button>
+          <button type="button" aria-label="Đăng nhập Apple" title="Apple">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.45 2.22-1.2 3.03-.75.84-1.98 1.44-3.15 1.35-.12-1.11.39-2.22 1.14-3.06.75-.87 2.07-1.5 3.21-1.62.03.12.03.21.03.3zM20.835 17.44c-.57 1.29-.84 1.86-1.56 3-.99 1.47-2.37 3.3-4.05 3.3-1.5 0-1.89-.96-3.63-.96s-2.16.93-3.69.99c-1.68.03-2.97-1.59-3.96-3.06-2.16-3.21-3.81-9.06-1.62-13.02 1.11-1.98 3.12-3.21 5.28-3.21 1.62 0 3.15 1.08 3.66 1.08.48 0 2.1-1.35 3.57-1.14.6.03 2.46.24 3.63 1.95-3.09 1.68-2.67 6.09.6 7.32-1.5 2.28-.39 5.28 1.41 6.75z" fill="#0d0d0d"/></svg>
+          </button>
+        </div>
+
+        <p class="footer">Chưa có tài khoản? <a class="link" href="#" onclick="alert('Tính năng đăng ký đang phát triển ❤'); return false;">Tạo tài khoản</a></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- Success Overlay -->
+  <div class="overlay" id="successOverlay" aria-hidden="true">
+    <div class="success-card" role="dialog" aria-live="polite" aria-label="Thông báo đăng nhập thành công">
+      <div class="success-heart" aria-hidden="true">
+        <svg width="40" height="40" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path fill="#fff" d="M12.1 21.35c-.06.05-.14.05-.2 0C6.36 16.55 3 13.49 3 9.86 3 7.24 5.12 5 7.86 5c1.67 0 3.2.82 4.14 2.1C12.94 5.82 14.47 5 16.14 5 18.88 5 21 7.24 21 9.86c0 3.63-3.36 6.69-8.9 11.49z"/>
+        </svg>
+      </div>
+      <h2 class="success-title">Chúc mừng! Bạn đã đăng nhập thành công 💖</h2>
+      <div class="countdown" id="countdown">3</div>
+      <button type="button" class="close-btn" id="closeSuccess">Tiếp tục</button>
+    </div>
+  </div>
+
+  <script>
+    const heartsRoot = document.getElementById('hearts');
+    const createHeart = () => {
+      const el = document.createElement('div');
+      el.className = 'heart';
+      const size = 10 + Math.random() * 14; // 10-24px
+      el.style.width = size + 'px';
+      el.style.height = size + 'px';
+      const left = Math.random() * 100; // vw
+      el.style.left = left + 'vw';
+      const duration = 8 + Math.random() * 10; // 8-18s
+      el.style.animationDuration = duration + 's';
+      const delay = Math.random() * 6; // 0-6s
+      el.style.animationDelay = delay + 's';
+      const hue = 338 + Math.random() * 14; // pinkish
+      el.style.background = `hsl(${hue} 88% 66%)`;
+      el.style.opacity = (0.16 + Math.random() * 0.25).toFixed(2);
+      heartsRoot.appendChild(el);
+      setTimeout(() => el.remove(), (duration + delay) * 1000);
+    };
+    for (let i = 0; i < 24; i++) createHeart();
+    setInterval(createHeart, 900);
+
+    const form = document.getElementById('loginForm');
+    const username = document.getElementById('username');
+    const password = document.getElementById('password');
+    const toggle = document.querySelector('.toggle-pass');
+    const overlay = document.getElementById('successOverlay');
+    const closeSuccess = document.getElementById('closeSuccess');
+
+    toggle.addEventListener('click', () => {
+      const isPwd = password.type === 'password';
+      password.type = isPwd ? 'text' : 'password';
+      toggle.setAttribute('aria-pressed', String(isPwd));
+    });
+
+    // Trường để trống, người dùng tự nhập
+
+    function showSuccess() {
+      overlay.classList.add('show');
+      overlay.setAttribute('aria-hidden', 'false');
+      // tạo hiệu ứng tim bắn ra
+      const host = overlay.querySelector('.success-card');
+      for (let i = 0; i < 18; i++) {
+        const b = document.createElement('div');
+        b.className = 'burst';
+        const angle = (Math.PI * 2 * i) / 18;
+        const dist = 140 + Math.random() * 60;
+        const tx = Math.cos(angle) * dist;
+        const ty = Math.sin(angle) * dist;
+        b.style.setProperty('--tx', tx + 'px');
+        b.style.setProperty('--ty', ty + 'px');
+        b.style.animation = `burstFly ${700 + Math.random()*400}ms ease-out forwards`;
+        host.appendChild(b);
+        setTimeout(() => b.remove(), 1200);
+      }
+      // đếm ngược và chuyển trang
+      const counter = document.getElementById('countdown');
+      let n = 3;
+      counter.textContent = String(n);
+      const timer = setInterval(() => {
+        n -= 1;
+        if (n <= 0) {
+          clearInterval(timer);
+          window.location.href = 'love.html';
+        } else {
+          counter.textContent = String(n);
+        }
+      }, 1000);
+      // Cho phép bấm để chuyển ngay
+      overlay.addEventListener('click', () => { clearInterval(timer); window.location.href = 'love.html'; }, { once: true });
+      closeSuccess.addEventListener('click', () => { clearInterval(timer); window.location.href = 'love.html'; }, { once: true });
+    }
+    function hideSuccess() {
+      overlay.classList.remove('show');
+      overlay.setAttribute('aria-hidden', 'true');
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const u = username.value.trim();
+      const p = password.value;
+      if (!u || !p) {
+        alert('Vui lòng nhập đầy đủ Tài khoản và Mật khẩu ❤');
+        return;
+      }
+      const okUser = u === 'Nguyễn Phương Huyền';
+      const okPass = p === 'Nguyễn Quang Vinh';
+      if (okUser && okPass) {
+        showSuccess();
+      } else {
+        alert('Sai tài khoản hoặc mật khẩu. Hãy thử lại ❤');
+      }
+    });
+  </script>
+</body>
+</html>
+
+
